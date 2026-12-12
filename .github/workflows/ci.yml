@@ -1,0 +1,18 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: JSON files parse
+        run: for f in $(git ls-files '*.json'); do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+      - name: Scripts parse
+        run: for f in $(git ls-files '*.mjs'); do node --check "$f" || exit 1; done; python -m py_compile python/*.py
+      - name: MCP server cards answer
+        run: for p in mcp merchants/mcp partners/mcp developers/mcp; do curl -fsS "https://foyu.ai/$p/server-card" | node -e "const c=JSON.parse(require('fs').readFileSync(0,'utf8'));if(!c.remotes?.[0]?.url)process.exit(1);console.log(c.name, c.remotes[0].url)" || exit 1; done

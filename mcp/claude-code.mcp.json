@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "foyu": { "type": "http", "url": "https://foyu.ai/mcp" },
+    "foyu-merchants": { "type": "http", "url": "https://foyu.ai/merchants/mcp" },
+    "foyu-partners": { "type": "http", "url": "https://foyu.ai/partners/mcp" },
+    "foyu-developers": { "type": "http", "url": "https://foyu.ai/developers/mcp" }
+  }
+}
