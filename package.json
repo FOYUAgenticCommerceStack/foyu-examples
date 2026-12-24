@@ -1,0 +1,19 @@
+{
+  "name": "foyu-examples",
+  "private": true,
+  "description": "Small programs that use the FOYU clients.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "agent-store": "node typescript/agent-store.mjs",
+    "commerce-tools": "node typescript/commerce-tools.mjs",
+    "verify": "node agent-spec/verify-run-records.mjs"
+  },
+  "dependencies": {
+    "@foyu/client": "github:FOYUAgenticCommerceStack/foyu-typescript",
+    "@foyu/agent-spec": "github:FOYUAgenticCommerceStack/foyu-agent-spec"
+  }
+}
