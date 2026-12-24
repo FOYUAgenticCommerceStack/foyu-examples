@@ -14,7 +14,7 @@ const foyu = new FoyuClient({ apiKey: process.env.FOYU_API_KEY });
 const result = await foyu.callTool({
   connection: process.env.CONNECTION,
   action: "stock.update",
-  input: { sku: "OAT-1L", inStock: true },
-  idempotencyKey: "example-stock-oat-1l-2026-12-12",
+  input: { sku: "sbx-oat-1l", inStock: true },
+  idempotencyKey: "example-stock-oat-1l-1",
 });
 console.log(JSON.stringify(result, null, 2));
