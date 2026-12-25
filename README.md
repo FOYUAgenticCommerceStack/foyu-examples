@@ -30,7 +30,7 @@ pip install git+https://github.com/FOYUAgenticCommerceStack/foyu-python
 python python/agent_store.py
 ```
 
-Keys are made in the [developer app](https://foyu.ai/developers/app/) under Keys. Access is by invitation: [ask here](https://foyu.ai/business/developers/register-interest).
+Keys are made in the [developer app](https://foyu.ai/developers/app/) under Keys. Access is by invitation: [join the waiting list](https://foyu.ai/business/developers/register-interest).
 
 ## FAQ
 
