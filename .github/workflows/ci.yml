@@ -14,5 +14,12 @@ jobs:
         run: for f in $(git ls-files '*.json'); do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
       - name: Scripts parse
         run: for f in $(git ls-files '*.mjs'); do node --check "$f" || exit 1; done; python -m py_compile python/*.py
+      - name: The steps in the README work
+        run: |
+          npm install
+          npm run verify
+          npm run agent-store 2>&1 | grep -q "Set FOYU_API_KEY"   # no key: says what is missing
+          pip install git+https://github.com/FOYUAgenticCommerceStack/foyu-python
+          python python/agent_store.py 2>&1 | grep -q "Set FOYU_API_KEY"
       - name: MCP server cards answer
         run: for p in mcp merchants/mcp partners/mcp developers/mcp; do curl -fsS "https://foyu.ai/$p/server-card" | node -e "const c=JSON.parse(require('fs').readFileSync(0,'utf8'));if(!c.remotes?.[0]?.url)process.exit(1);console.log(c.name, c.remotes[0].url)" || exit 1; done

@@ -11,6 +11,27 @@
 | [`python/`](python) | The Agent Store with [`foyu`](https://github.com/FOYUAgenticCommerceStack/foyu-python) |
 | [`agent-spec/`](agent-spec) | Checking signed run records with [`@foyu/agent-spec`](https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec) |
 
+## Run them
+
+```bash
+git clone https://github.com/FOYUAgenticCommerceStack/foyu-examples && cd foyu-examples
+npm install                  # fetches both packages from GitHub and builds them
+npm run verify               # needs no account: checks three signed run records
+```
+
+With a developer API key:
+
+```bash
+export FOYU_API_KEY=<your developer key>
+npm run agent-store
+CONNECTION=<connection id> npm run commerce-tools
+
+pip install git+https://github.com/FOYUAgenticCommerceStack/foyu-python
+python python/agent_store.py
+```
+
+Keys are made in the [developer app](https://foyu.ai/developers/app/) under Keys. Access is by invitation: [ask here](https://foyu.ai/business/developers/register-interest).
+
 ## FAQ
 
 **Do I need an account?** The MCP servers sign you in with your FOYU account. The API examples need a developer API key; access is by invitation today, at [foyu.ai/developers](https://foyu.ai/developers). The run-record check needs no account.
